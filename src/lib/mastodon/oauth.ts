@@ -87,16 +87,28 @@ async function getOrRegisterApp(instance: string): Promise<RegisteredApp> {
 	const cached = await db.apps.get(key);
 	if (cached) return cached;
 
-	const masto = createRestAPIClient({ url: `https://${instance}` });
-	const app = await masto.v1.apps.create({
-		clientName: APP_NAME,
-		redirectUris: uri,
-		scopes: APP_SCOPES,
-		website: location.origin
+	// Plain form POST (a "simple" request: no CORS preflight that some proxies/WAFs
+	// mishandle), and we check the response ourselves so a non-JSON answer (bot
+	// challenge page, proxy error) gives a useful message instead of empty fields.
+	const res = await fetch(`https://${instance}/api/v1/apps`, {
+		method: 'POST',
+		headers: { Accept: 'application/json' },
+		body: new URLSearchParams({
+			client_name: APP_NAME,
+			redirect_uris: uri,
+			scopes: APP_SCOPES,
+			website: location.origin
+		})
 	});
-	if (!app.clientId || !app.clientSecret) {
-		throw new Error(i18n.t.errAppRegistration);
+	const type = res.headers.get('content-type') ?? '';
+	const body = type.includes('json')
+		? await res.json<{ client_id?: string; client_secret?: string; error?: string }>()
+		: null;
+	if (!res.ok || !body?.client_id || !body.client_secret) {
+		const detail = body?.error ?? `HTTP ${res.status}${type ? `, ${type.split(';')[0]}` : ''}`;
+		throw new Error(i18n.t.errAppRegistration(detail));
 	}
+	const app = { clientId: body.client_id, clientSecret: body.client_secret };
 	const record: RegisteredApp = {
 		key,
 		instance,

@@ -35,7 +35,8 @@ export const en = {
 	// OAuth / network errors
 	errInstanceEmpty: 'Please enter your instance address.',
 	errInstanceInvalid: 'Enter a valid instance address (e.g. mastodon.social).',
-	errAppRegistration: "The instance didn't complete the app registration.",
+	errAppRegistration: (detail: string) =>
+		`The instance didn't complete the app registration (${detail}). It may be blocking automated requests; try again in a normal browser tab, or check that the address points to a Mastodon server.`,
 	errAccessDenied: 'Authorization was denied.',
 	errLoginStateMissing:
 		'Sign-in information was not found. Please start again. (If you use the home-screen app, start signing in from inside the app.)',

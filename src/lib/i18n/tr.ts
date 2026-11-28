@@ -33,7 +33,8 @@ export const tr: Messages = {
 
 	errInstanceEmpty: 'Instance adresi boş olamaz.',
 	errInstanceInvalid: 'Geçerli bir instance adresi gir (örnek: mastodon.social).',
-	errAppRegistration: 'Instance uygulama kaydını tamamlamadı.',
+	errAppRegistration: (detail) =>
+		`Instance uygulama kaydını tamamlamadı (${detail}). Otomatik istekleri engelliyor olabilir; normal bir tarayıcı sekmesinde tekrar dene ya da adresin bir Mastodon sunucusu olduğunu kontrol et.`,
 	errAccessDenied: 'Yetkilendirme reddedildi.',
 	errLoginStateMissing:
 		'Giriş bilgisi bulunamadı. Girişi baştan başlat. (Ana ekran uygulamasını kullanıyorsan girişi uygulamanın içinden başlat.)',
