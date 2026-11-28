@@ -14,7 +14,8 @@ export default defineConfig({
 					runes: ({ filename }) =>
 						filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 				},
-				adapter: adapter(),
+				// Static-assets deployment: unknown URLs get a rendered (SPA) 404 page.
+				adapter: adapter({ fallback: 'spa' }),
 				// Prerender edilen sayfalara hash tabanlı CSP <meta> etiketi eklenir.
 				// connect-src https: zorunlu: kullanıcı herhangi bir instance'tan gelebilir.
 				csp: {

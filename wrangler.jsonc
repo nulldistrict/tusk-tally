@@ -2,6 +2,11 @@
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "tusk-tally",
 	"compatibility_date": "2026-11-27",
-	"compatibility_flags": ["nodejs_als"],
-	"pages_build_output_dir": ".svelte-kit/cloudflare"
+	// Static assets only: every page is prerendered, so no Worker code runs and
+	// requests never reach a script. Deployed with `wrangler deploy`.
+	"assets": {
+		"directory": ".svelte-kit/cloudflare",
+		// Unknown paths get the app's own 404 page (see `fallback: 'spa'` in vite.config.ts).
+		"not_found_handling": "404-page"
+	}
 }

@@ -25,7 +25,7 @@ Tusk Tally is an independent project. It is not affiliated with or endorsed by M
 
 ## Tech stack
 
-SvelteKit 3 (Svelte 5 runes) · TypeScript · masto.js · Dexie (IndexedDB) · ECharts (lazy-loaded) · Tailwind CSS 4 · @vite-pwa/sveltekit · Cloudflare Pages
+SvelteKit 3 (Svelte 5 runes) · TypeScript · masto.js · Dexie (IndexedDB) · ECharts (lazy-loaded) · Tailwind CSS 4 · @vite-pwa/sveltekit · Cloudflare (Workers static assets)
 
 ## Development
 
@@ -48,30 +48,34 @@ The service worker only runs in the production build. To try the installed-app a
 npm run build && npm run serve:build   # http://localhost:4173
 ```
 
-Alternatively `npm run preview` runs it with wrangler (needs the `workerd` install script approved):
+Alternatively `npm run preview` runs it with `wrangler dev` (needs the `workerd` install script approved):
 
 ```bash
 npm install-scripts approve workerd && npm rebuild workerd
 ```
 
-## Deploying to Cloudflare Pages
+## Deploying to Cloudflare
 
-**With Git (recommended):** push the repository and in the Cloudflare dashboard choose _Workers & Pages → Create → Pages → Connect to Git_:
-
-| Setting                | Value                    |
-| ---------------------- | ------------------------ |
-| Framework preset       | SvelteKit                |
-| Build command          | `npm run build`          |
-| Build output directory | `.svelte-kit/cloudflare` |
+Tusk Tally is deployed as **Cloudflare Workers static assets** (Cloudflare's successor to Pages). Every page is prerendered, so no Worker code runs: the app is served purely as static files, with the security headers from `_headers`.
 
 **From the command line:**
 
 ```bash
-npm run build
-npx wrangler pages deploy
+npx wrangler login
+npm run deploy
 ```
 
-Every page is prerendered, so no request ever reaches a Worker; the app is served purely as static files.
+`npm run deploy` builds the app and runs `wrangler deploy`; the project name and settings come from `wrangler.jsonc`. The first deploy may ask you to pick a `workers.dev` subdomain. The app is then available at `https://tusk-tally.<your-subdomain>.workers.dev`.
+
+**With Git (automatic deploys on push):** in the Cloudflare dashboard choose _Workers & Pages → Create → Workers → Import a repository_ and select this repository:
+
+| Setting              | Value                 |
+| -------------------- | --------------------- |
+| Build command        | `npm run build`       |
+| Deploy command       | `npx wrangler deploy` |
+| Environment variable | `NODE_VERSION=24`     |
+
+SvelteKit 3 needs Node 22.17 or newer, so set `NODE_VERSION` if the build image defaults to an older version.
 
 ## Project structure
 

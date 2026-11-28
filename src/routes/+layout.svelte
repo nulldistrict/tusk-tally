@@ -69,6 +69,8 @@
 				done();
 				await navigation.complete;
 			});
+			// A skipped transition rejects `ready`; that's expected, not an error.
+			transition.ready.catch(() => {});
 			// The browser must paint a frame before the transition starts. If it doesn't
 			// (background tab, throttled webview), skip the animation rather than block
 			// navigation.

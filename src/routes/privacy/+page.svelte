@@ -40,10 +40,11 @@
 
 		<h2 class="pt-2 text-lg font-semibold">Barındırma</h2>
 		<p>
-			Uygulama dosyaları Cloudflare Pages üzerinden sunulur. Cloudflare, her web sitesinde olduğu
-			gibi IP adresi ve tarayıcı bilgisi içeren standart erişim kayıtlarını görebilir; ancak
-			token'ını, takipçi listeni veya analiz sonuçlarını göremez. Uygulama bir kez yüklendikten
-			sonra çevrimdışı da açılır. Üçüncü parti analitik, reklam veya takip betiği kullanılmaz.
+			Uygulama dosyaları Cloudflare üzerinden statik dosya olarak sunulur; sunucuda uygulamaya ait
+			hiçbir kod çalışmaz. Cloudflare, her web sitesinde olduğu gibi IP adresi ve tarayıcı bilgisi
+			içeren standart erişim kayıtlarını görebilir; ancak token'ını, takipçi listeni veya analiz
+			sonuçlarını göremez. Uygulama bir kez yüklendikten sonra çevrimdışı da açılır. Üçüncü parti
+			analitik, reklam veya takip betiği kullanılmaz.
 		</p>
 
 		<h2 class="pt-2 text-lg font-semibold">Profil resimleri</h2>
@@ -90,10 +91,10 @@
 
 		<h2 class="pt-2 text-lg font-semibold">Hosting</h2>
 		<p>
-			The app files are served by Cloudflare Pages. Like any website host, Cloudflare can see
-			standard access logs including IP address and browser information, but not your token,
-			follower lists, or results. Once loaded, the app also opens offline. No third-party analytics,
-			ads, or tracking scripts are used.
+			The app files are served as static files by Cloudflare; no app code runs on the server. Like
+			any website host, Cloudflare can see standard access logs including IP address and browser
+			information, but not your token, follower lists, or results. Once loaded, the app also opens
+			offline. No third-party analytics, ads, or tracking scripts are used.
 		</p>
 
 		<h2 class="pt-2 text-lg font-semibold">Profile pictures</h2>
